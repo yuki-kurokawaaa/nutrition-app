@@ -1,0 +1,9 @@
+{
+  "name": "NutriPilot",
+  "short_name": "NutriPilot",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7fbf6",
+  "theme_color": "#f7fbf6",
+  "description": "食事記録、PFC、目標管理を試せる栄養管理アプリのプロトタイプです。"
+}

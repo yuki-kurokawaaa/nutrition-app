@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7fbf6" />
+    <title>NutriPilot</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Nutrition coach</p>
+          <h1>NutriPilot</h1>
+        </div>
+        <button class="icon-button" id="reset-demo" aria-label="デモデータをリセット" title="リセット">
+          <span aria-hidden="true">↻</span>
+        </button>
+      </header>
+
+      <main>
+        <p class="date-label compact-date" id="today-label"></p>
+
+        <section class="metrics-grid" aria-label="本日の栄養サマリー">
+          <article class="metric-card kcal">
+            <span>カロリー</span>
+            <strong><span id="calories">0</span><small> / <span id="goal-calories">2100</span> kcal</small></strong>
+            <div class="bar"><i id="calories-bar"></i></div>
+          </article>
+          <article class="metric-card">
+            <span>たんぱく質</span>
+            <strong><span id="protein">0</span><small> / <span id="goal-protein">120</span> g</small></strong>
+            <div class="bar"><i id="protein-bar"></i></div>
+          </article>
+          <article class="metric-card">
+            <span>脂質</span>
+            <strong><span id="fat">0</span><small> / <span id="goal-fat">60</span> g</small></strong>
+            <div class="bar"><i id="fat-bar"></i></div>
+          </article>
+          <article class="metric-card">
+            <span>炭水化物</span>
+            <strong><span id="carbs">0</span><small> / <span id="goal-carbs">260</span> g</small></strong>
+            <div class="bar"><i id="carbs-bar"></i></div>
+          </article>
+        </section>
+
+        <section class="health-grid" aria-label="健康栄養サマリー">
+          <article class="health-card">
+            <span>野菜量</span>
+            <strong><span id="vegetables">0</span><small> / <span id="goal-vegetables">350</span> g</small></strong>
+            <div class="bar"><i id="vegetables-bar"></i></div>
+          </article>
+          <article class="health-card">
+            <span>食物繊維</span>
+            <strong><span id="fiber">0</span><small> / <span id="goal-fiber">21</span> g</small></strong>
+            <div class="bar"><i id="fiber-bar"></i></div>
+          </article>
+          <article class="health-card caution">
+            <span>塩分</span>
+            <strong><span id="salt">0</span><small> / <span id="goal-salt">7.5</span> g</small></strong>
+            <div class="bar"><i id="salt-bar"></i></div>
+          </article>
+        </section>
+
+        <nav class="tabs" aria-label="アプリメニュー">
+          <button class="tab active" data-tab="log">記録</button>
+          <button class="tab" data-tab="progress">進捗</button>
+          <button class="tab" data-tab="settings">目標</button>
+        </nav>
+
+        <section class="panel tab-panel active" id="tab-log">
+          <div class="section-title">
+            <h2>次のおすすめ</h2>
+            <span id="recommendation-reason">分析中</span>
+          </div>
+          <div class="mode-switch" aria-label="おすすめモード">
+            <button class="mode-button active" type="button" data-rec-mode="home">自炊</button>
+            <button class="mode-button" type="button" data-rec-mode="convenience">コンビニ</button>
+          </div>
+          <div class="recommendation-list" id="recommendation-list"></div>
+
+          <div class="section-title">
+            <h2>食事を追加</h2>
+            <span id="meal-count">0件</span>
+          </div>
+
+          <form id="meal-form" class="meal-form">
+            <label>
+              食事
+              <select id="meal-type">
+                <option>朝食</option>
+                <option>昼食</option>
+                <option>夕食</option>
+                <option>間食</option>
+              </select>
+            </label>
+            <label class="wide">
+              食べたもの
+              <input id="food-name" autocomplete="off" placeholder="例: 鶏むね肉とごはん、味噌汁" required />
+            </label>
+            <label>
+              量の目安
+              <select id="portion-size">
+                <option value="0.7">少なめ</option>
+                <option value="1" selected>普通</option>
+                <option value="1.3">多め</option>
+              </select>
+            </label>
+            <div class="estimate-card wide" id="estimate-card">
+              <span>推定結果</span>
+              <strong id="estimate-main">食べたものを入力すると推測します</strong>
+              <p id="estimate-detail">PFCは食品名から自動推定されます。</p>
+            </div>
+            <div class="form-actions wide">
+              <button class="primary" id="meal-submit" type="submit">推定して追加</button>
+              <button class="secondary hidden" id="cancel-edit" type="button">キャンセル</button>
+            </div>
+          </form>
+
+          <div class="quick-add">
+            <button data-preset="salmon">鮭定食</button>
+            <button data-preset="chicken">鶏むねサラダ</button>
+            <button data-preset="yogurt">ギリシャヨーグルト</button>
+          </div>
+
+          <div class="section-title meal-history-title">
+            <h2>直近食べたもの</h2>
+            <span>新しい順</span>
+          </div>
+          <div class="meal-list" id="meal-list"></div>
+        </section>
+
+        <section class="panel tab-panel" id="tab-progress">
+          <div class="section-title">
+            <h2>7日間の流れ</h2>
+            <span>デモ表示</span>
+          </div>
+          <div class="chart" id="chart"></div>
+          <div class="insight-box">
+            <strong>今週のヒント</strong>
+            <p id="weekly-tip"></p>
+          </div>
+        </section>
+
+        <section class="panel tab-panel" id="tab-settings">
+          <div class="section-title">
+            <h2>目標設定</h2>
+            <span>端末に保存</span>
+          </div>
+          <form id="goal-form" class="goal-form">
+            <label>
+              目的
+              <select id="goal-mode">
+                <option value="cut">減量</option>
+                <option value="maintain">維持</option>
+                <option value="bulk">増量</option>
+              </select>
+            </label>
+            <label>
+              目標kcal
+              <input id="goal-input-calories" type="number" min="1000" step="10" />
+            </label>
+            <label>
+              たんぱく質 g
+              <input id="goal-input-protein" type="number" min="0" step="1" />
+            </label>
+            <label>
+              脂質 g
+              <input id="goal-input-fat" type="number" min="0" step="1" />
+            </label>
+            <label>
+              炭水化物 g
+              <input id="goal-input-carbs" type="number" min="0" step="1" />
+            </label>
+            <label>
+              野菜量 g
+              <input id="goal-input-vegetables" type="number" min="0" step="10" />
+            </label>
+            <label>
+              食物繊維 g
+              <input id="goal-input-fiber" type="number" min="0" step="1" />
+            </label>
+            <label>
+              塩分 g
+              <input id="goal-input-salt" type="number" min="0" step="0.1" />
+            </label>
+            <button class="primary wide" type="submit">目標を保存</button>
+          </form>
+          <p class="medical-note">健康状態に不安がある場合は、医師や管理栄養士の助言を優先してください。</p>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
